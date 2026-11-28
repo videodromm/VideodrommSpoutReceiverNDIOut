@@ -253,8 +253,8 @@ void VDSpoutInNdiOutApp::mouseUp(MouseEvent event)
 
 void VDSpoutInNdiOutApp::keyDown(KeyEvent event)
 {
-	// typing in an ImGui text field: the letters are shortcuts (v, t, e, g, c toggle effects since 2026-11-28)
-	if (ImGui::GetIO().WantTextInput) return;
+	// typing in an ImGui text field: the letters are shortcuts (v, t, e, g, c toggle effects since 2026-11-28) (keys on the projector output window always pass: Esc must close it)
+	if (ImGui::GetIO().WantTextInput && !mVDUI->getOutputWindow()->isOutputWindow(event.getWindow())) return;
 	if (mVDUI->getOutputWindow()->isOutputWindow(event.getWindow())) {
 		// Esc closes the projector output; 'f' would toggle the output window's own fullscreen
 		if (event.getCode() == KeyEvent::KEY_ESCAPE) {
